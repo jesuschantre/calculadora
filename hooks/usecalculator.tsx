@@ -44,11 +44,26 @@ export const useCalculator = () => {
   };
 
   const setOperation = (op: string, symbol: string) => {
+  if (prevNumber !== '0' && number !== '0') {
+    const prev = parseFloat(prevNumber);
+    const curr = parseFloat(number);
+    let result = 0;
+    switch (lastOperation.current) {
+      case '+': result = prev + curr; break;
+      case '-': result = prev - curr; break;
+      case '*': result = prev * curr; break;
+      case '/': result = prev / curr; break;
+    }
+    setPrevNumber(String(result));
+    setFormula(String(result) + ' ' + symbol);
+    setNumber('0');
+  } else {
     setPrevNumber(number);
     setFormula(number + ' ' + symbol);
-    lastOperation.current = op;
     setNumber('0');
-  };
+  }
+  lastOperation.current = op;
+};
 
   const divideOperation = () => setOperation('/', '÷');
   const multiplyOperation = () => setOperation('*', '×');
